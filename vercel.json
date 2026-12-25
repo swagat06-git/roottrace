@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "python3 -m venv .venv && .venv/bin/pip install -e . && .venv/bin/python -m roottrace.cli export-demo --out _site --bench 100 --repo-url https://github.com/swagat06-git/roottrace",
+  "outputDirectory": "_site"
+}

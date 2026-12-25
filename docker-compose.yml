@@ -1,0 +1,19 @@
+services:
+  roottrace:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: with a key RootTrace reasons with Claude; without one it uses the offline reasoner.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ROOTTRACE_MODEL: ${ROOTTRACE_MODEL:-anthropic:claude-opus-5-5}
+      # Optional: require "Authorization: Bearer <token>" on every POST (incidents, decisions, webhooks).
+      ROOTTRACE_API_TOKEN: ${ROOTTRACE_API_TOKEN:-}
+      # Optional: LangSmith tracing of every graph run.
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+    volumes:
+      - roottrace-data:/data
+    restart: unless-stopped
+volumes:
+  roottrace-data:
